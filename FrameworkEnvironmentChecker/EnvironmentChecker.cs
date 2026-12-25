@@ -257,9 +257,18 @@ namespace FrameworkEnvironmentChecker
                         : "Environment check failed.",
                     allPassed
                 );
+
+                WriteLog("Environment check started.");
+                WriteLog("Windows: " + windows);
+                WriteLog("Architecture: " + architecture);
+                WriteLog("Framework: " + framework);
+                WriteLog("Release: " + release);
+                WriteLog("Compatible: " + compatible);
+                WriteLog("All checks passed: " + allPassed);
             }
             catch (Exception ex)
             {
+                WriteLog("[ERROR] " + ex.ToString());
                 SetCheckResult(
                     lblResult,
                     "Check failed: " + ex.Message,
@@ -280,6 +289,20 @@ namespace FrameworkEnvironmentChecker
             }
 
             this.Close();
+        }
+
+        private void WriteLog(string message)
+        {
+            try
+            {
+                LogService.Write(message);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine(
+                    "Log write failed: " + ex.Message
+                );
+            }
         }
     }
 }
